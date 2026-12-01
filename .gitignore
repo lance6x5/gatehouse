@@ -1,0 +1,9 @@
+# Gatehouse · © 2026 Silverlight DevTech. All rights reserved.
+dist/
+.cert/
+.claude/
+node_modules/
+# Throwaway browser profiles from test runs
+.test-profile*/
+gatehouse-test-*/
+*.log

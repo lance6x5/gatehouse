@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Gatehouse · © 2026 Silverlight DevTech. All rights reserved. -->
+  <rect width="512" height="512" rx="112" fill="#3a47c9"/>
+  <path d="M60 196h96M60 316h96M356 256h96" stroke="#ffb547" stroke-width="28" stroke-linecap="round"/>
+  <path d="M150 136h96a120 120 0 0 1 0 240h-96z" fill="#ffffff"/>
+  <circle cx="452" cy="256" r="22" fill="#ffb547"/>
+</svg>

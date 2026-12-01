@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- Gatehouse · © 2026 Silverlight DevTech. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#3A47C9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151821" media="(prefers-color-scheme: dark)">
+  <!-- Everything runs on this device: no third-party origins, no requests out. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Learn digital logic: place gates, wire them up and watch signals flow, from one gate to a 4-bit adder.">
+  <meta name="author" content="Silverlight DevTech">
+  <meta name="copyright" content="© 2026 Silverlight DevTech. All rights reserved.">
+  <title>Gatehouse: learn digital logic</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="src/ui/styles.css">
+  <script type="module" src="src/ui/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#canvas">Skip to the canvas</a>
+
+<div class="boot-error" id="boot-error" role="alert">
+  <p><strong>Gatehouse didn't load.</strong></p>
+  <p>Open it through its local server rather than straight from the folder: double-click <code>start.cmd</code>
+    (Windows) or <code>start.command</code> (Mac), or run <code>node scripts/serve.mjs</code> and open
+    <code>http://localhost:5190/</code>.</p>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h10a10 10 0 0 1 0 20H6z"/><path class="brand-wire" d="M0 11h6M0 21h6M26 16h6"/></svg>
+    <span class="brand-name">Gatehouse</span>
+  </div>
+  <nav class="toolbar" aria-label="Editing">
+    <div class="group">
+      <button type="button" id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button type="button" id="btn-redo" title="Redo (Ctrl+Y)">Redo</button>
+      <button type="button" id="btn-delete" title="Delete selection (Delete)">Delete</button>
+    </div>
+    <div class="group" role="group" aria-label="Zoom">
+      <button type="button" id="btn-zoom-out" aria-label="Zoom out" title="Zoom out (-)">−</button>
+      <button type="button" id="btn-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button type="button" id="btn-fit" title="Fit the circuit in view (0)">Fit</button>
+    </div>
+    <div class="group" role="group" aria-label="Simulation">
+      <button type="button" id="btn-step-mode" aria-pressed="false" title="Step mode: signals move one gate per step">Step mode</button>
+      <button type="button" id="btn-step" disabled title="Advance one gate delay (S)">Step</button>
+      <button type="button" id="btn-clock" aria-pressed="false" title="Run the clocks">Run clock</button>
+      <label class="speed"><span>Clock speed</span>
+        <select id="clock-speed">
+          <option value="0.5">0.5 Hz</option>
+          <option value="1" selected>1 Hz</option>
+          <option value="2">2 Hz</option>
+          <option value="4">4 Hz</option>
+          <option value="10">10 Hz</option>
+        </select>
+      </label>
+    </div>
+    <div class="group">
+      <button type="button" id="btn-chip" title="Save the selection (or the whole circuit) as a reusable chip">Make chip</button>
+      <button type="button" id="btn-files" title="Save, open, export, import and share">Files</button>
+      <button type="button" id="btn-new" title="Start an empty canvas">New</button>
+    </div>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="palette" aria-labelledby="palette-title">
+    <h2 id="palette-title">Parts</h2>
+    <p class="hint" id="palette-help">Drag a part onto the canvas, or press Enter to add it.</p>
+    <h3>Inputs and outputs</h3>
+    <ul class="part-list" id="palette-io"></ul>
+    <h3>Gates</h3>
+    <ul class="part-list" id="palette-gates"></ul>
+    <h3>My chips</h3>
+    <ul class="part-list" id="palette-chips"></ul>
+    <p class="hint" id="no-chips">None yet. Build something, label its switches and lights, then choose Make chip.</p>
+
+    <section class="inspector" id="inspector" aria-labelledby="inspector-title">
+      <h2 id="inspector-title">Selection</h2>
+      <p class="hint" id="inspector-empty">Nothing selected.</p>
+      <div id="inspector-body" hidden>
+        <p id="inspector-type" class="inspector-type"></p>
+        <label class="field" id="label-field"><span>Label</span>
+          <input id="part-label" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="row">
+          <button type="button" id="btn-toggle" hidden>Turn on</button>
+          <button type="button" id="btn-delete-2">Delete</button>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <section class="stage" aria-label="Circuit">
+    <svg id="canvas" class="canvas" tabindex="0" aria-roledescription="circuit canvas"
+         aria-label="Circuit canvas" aria-describedby="canvas-help">
+      <defs>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" class="grid-dot"/>
+        </pattern>
+      </defs>
+      <rect class="grid-bg" width="100%" height="100%" fill="url(#grid)"/>
+      <g id="world">
+        <g id="wires"></g>
+        <g id="parts"></g>
+        <path id="draft-wire" class="draft-wire" d=""/>
+        <rect id="marquee" class="marquee" x="0" y="0" width="0" height="0"/>
+      </g>
+    </svg>
+    <p id="canvas-help" class="visually-hidden">Tab moves between parts and their pins. On a pin, press Enter to start a wire, then Enter on another pin to connect.
+      Arrow keys move the selected part; Delete removes it; Enter flips a switch. Escape cancels.</p>
+    <div class="empty-note" id="empty-note">
+      <p><strong>An empty canvas.</strong> Drag a switch, a gate and a light from the Parts list, then drag from pin to pin to wire them. Or start a lesson.</p>
+    </div>
+    <div class="statusbar">
+      <p id="status" role="status" aria-live="polite"></p>
+      <p id="sim-info" class="sim-info"></p>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="Learn and inspect">
+    <div class="tabs" role="tablist" aria-label="Panels">
+      <button type="button" role="tab" id="tab-lessons" aria-controls="panel-lessons" aria-selected="true">Lessons</button>
+      <button type="button" role="tab" id="tab-table" aria-controls="panel-table" aria-selected="false" tabindex="-1">Truth table</button>
+      <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" tabindex="-1">Circuit list</button>
+    </div>
+
+    <section class="panel" role="tabpanel" id="panel-lessons" aria-labelledby="tab-lessons">
+      <ol class="lesson-list" id="lesson-list"></ol>
+      <article class="lesson" id="lesson" hidden>
+        <h2 id="lesson-title"></h2>
+        <div id="lesson-text"></div>
+        <p class="allowed" id="lesson-allowed"></p>
+        <div class="row wrap">
+          <button type="button" id="btn-lesson-start" class="primary">Set up the canvas</button>
+          <button type="button" id="btn-lesson-check" class="primary">Check my circuit</button>
+          <button type="button" id="btn-lesson-hint">Show a hint</button>
+        </div>
+        <ol class="hints" id="lesson-hints"></ol>
+        <div id="lesson-result" class="result" role="status" aria-live="polite"></div>
+        <details class="target" id="lesson-target">
+          <summary>Target</summary>
+          <div id="lesson-target-body"></div>
+        </details>
+      </article>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-table" aria-labelledby="tab-table" hidden>
+      <div id="table-body"></div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-list" aria-labelledby="tab-list" hidden>
+      <p class="hint">Every part, its value and its connections. Choose a part to find it on the canvas.</p>
+      <ul class="circuit-list" id="circuit-list"></ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Silverlight DevTech. All rights reserved. <span id="version"></span> Works offline; nothing you build leaves this device unless you share it.</p>
+</footer>
+
+<dialog id="files-dialog" aria-labelledby="files-title">
+  <form method="dialog" class="dialog">
+    <h2 id="files-title">Files</h2>
+    <section>
+      <h3>Saved on this device</h3>
+      <div class="row">
+        <label class="field grow"><span>Name</span><input id="save-name" type="text" maxlength="40" autocomplete="off"></label>
+        <button type="button" id="btn-save" class="primary">Save</button>
+      </div>
+      <ul class="saves" id="saves"></ul>
+    </section>
+    <section>
+      <h3>Files</h3>
+      <div class="row wrap">
+        <button type="button" id="btn-export">Export JSON file</button>
+        <label class="button-like" for="import-file">Import JSON file</label>
+        <input id="import-file" class="visually-hidden" type="file" accept=".json,application/json">
+      </div>
+    </section>
+    <section>
+      <h3>Share a link</h3>
+      <p class="hint">The whole circuit goes into the link itself, compressed. Nothing is uploaded.</p>
+      <div class="row">
+        <button type="button" id="btn-share">Make link</button>
+        <button type="button" id="btn-copy" disabled>Copy</button>
+      </div>
+      <label class="field"><span>Link</span><input id="share-url" type="text" readonly></label>
+    </section>
+    <p id="files-status" class="result" role="status" aria-live="polite"></p>
+    <div class="row end"><button value="close" class="primary">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="chip-dialog" aria-labelledby="chip-title">
+  <form method="dialog" class="dialog" id="chip-form">
+    <h2 id="chip-title">Make a chip</h2>
+    <p class="hint" id="chip-scope"></p>
+    <p class="hint">Labelled switches become the chip's inputs and labelled lights its outputs, top to bottom.</p>
+    <label class="field"><span>Chip name</span><input id="chip-name" type="text" maxlength="40" required autocomplete="off"></label>
+    <p id="chip-error" class="result error" role="alert"></p>
+    <div class="row end">
+      <button type="button" id="btn-chip-cancel">Cancel</button>
+      <button type="submit" id="btn-chip-save" class="primary" value="save">Save chip</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="drag-ghost" class="drag-ghost" aria-hidden="true"></div>
+</body>
+</html>

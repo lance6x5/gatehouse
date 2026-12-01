@@ -1,0 +1,15 @@
+{
+  "name": "Gatehouse: learn digital logic",
+  "short_name": "Gatehouse",
+  "description": "Place gates, wire them up and watch signals flow, from one gate to a 4-bit adder.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5fa",
+  "theme_color": "#3a47c9",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "gatehouse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Learn digital logic: place gates, wire them up and watch signals flow, from one gate to a 4-bit adder.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Silverlight DevTech",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:browser": "node scripts/test-browser.mjs",
+    "typecheck": "node scripts/typecheck.mjs"
+  }
+}
