@@ -2,7 +2,7 @@
 // Offline support: keeps a copy of the app's files and serves them from that
 // copy, so Gatehouse works with no connection. Paths are relative to this
 // file, so the app works from any folder (for example /gatehouse/).
-const VERSION = "0.1.1";
+const VERSION = "0.1.2";
 const CACHE = `gatehouse-${VERSION}`;
 const FILES = [
   "./",

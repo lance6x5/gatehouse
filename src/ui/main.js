@@ -17,7 +17,7 @@ import { drawPart, svg } from "./symbols.js";
 /** @typedef {import("./canvas.js").PinInfo} PinInfo */
 /** @typedef {import("./canvas.js").App} App */
 
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 
 const KEY = {
   current: "gatehouse.current",
