@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-11-30
+- Published online at https://lance6x5.github.io/gatehouse/ (GitHub Pages), as well as running from this folder.
+- The source is kept on GitHub and synced automatically after every change.
+
 ## 0.1.0 — 2026-11-30
 - First version: a canvas for building logic circuits from switches, buttons, clocks, lights, a 7-segment display and AND, OR, NOT, NAND, NOR, XOR, XNOR and buffer gates, with live wire values you can see without relying on colour.
 - Signals move one gate delay at a time. Latches such as an SR latch made from NOR gates settle into a stable state; circuits that never settle, like a NOT gate feeding itself, are reported instead of freezing the page. Step mode shows a signal travel gate by gate, and clocks run at an adjustable speed.
