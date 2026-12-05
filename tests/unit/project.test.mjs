@@ -15,7 +15,7 @@ const pkg = JSON.parse(read("package.json"));
 function files(dir = "") {
   const out = [];
   for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
-    if ([".git", ".claude", ".cert", "dist", "node_modules"].includes(e.name)) continue;
+    if ([".git", ".cert", "dist", "node_modules"].includes(e.name)) continue;
     const rel = path.posix.join(dir, e.name);
     if (e.isDirectory()) out.push(...files(rel));
     else out.push(rel);

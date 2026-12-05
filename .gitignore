@@ -1,7 +1,7 @@
 # Gatehouse · © 2026 Silverlight DevTech. All rights reserved.
 dist/
 .cert/
-.claude/
+the local folder/
 node_modules/
 # Throwaway browser profiles from test runs
 .test-profile*/

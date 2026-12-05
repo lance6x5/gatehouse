@@ -57,7 +57,7 @@ export function handler({ base = "/" } = {}) {
     const file = path.resolve(ROOT, "." + (rel.endsWith("/") ? rel + "index.html" : rel));
     const inside = path.relative(ROOT, file);
     const parts = inside.split(path.sep);
-    // Stay inside the project and never serve dotfiles (.git, .claude, ...).
+    // Stay inside the project and never serve dotfiles (.git, ...).
     if (inside.startsWith("..") || path.isAbsolute(inside) || parts.some((p) => p.startsWith("."))) {
       return send(res, 404, "Not found");
     }
