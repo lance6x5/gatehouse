@@ -17,7 +17,7 @@ import { drawPart, svg } from "./symbols.js";
 /** @typedef {import("./canvas.js").PinInfo} PinInfo */
 /** @typedef {import("./canvas.js").App} App */
 
-export const VERSION = "0.1.2";
+export const VERSION = "0.2.0";
 
 const KEY = {
   current: "gatehouse.current",
@@ -233,7 +233,7 @@ function setClock(/** @type {boolean} */ run) {
   clockTimer = null;
   const btn = $("btn-clock");
   btn.setAttribute("aria-pressed", String(run));
-  btn.textContent = run ? "Stop clock" : "Run clock";
+  /** @type {HTMLElement} */ (btn.querySelector(".label") ?? btn).textContent = run ? "Stop clock" : "Run clock";
   if (run) {
     const hz = Number(/** @type {HTMLSelectElement} */ ($("clock-speed")).value) || 1;
     clockTimer = setInterval(tickClocks, 500 / hz);
@@ -431,6 +431,21 @@ function partIcon(p) {
   return s;
 }
 
+/** A small "remove" cross, drawn like the toolbar icons. */
+function crossIcon() {
+  const s = svg("svg", { class: "icon", viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" });
+  s.append(svg("path", { d: "M6 6l12 12M18 6L6 18" }));
+  return s;
+}
+
+/** The datasheet's grouped header row over a function table. @param {number} ins @param {number} outs */
+function groupRow(ins, outs) {
+  return h("tr", { class: "group" }, [
+    h("th", { scope: "colgroup", colspan: String(ins) }, ["Inputs"]),
+    h("th", { scope: "colgroup", colspan: String(outs), class: "out first" }, ["Outputs"]),
+  ]);
+}
+
 function renderPalette() {
   /** @param {HTMLElement} list @param {string[]} types */
   const fill = (list, types) => {
@@ -464,7 +479,7 @@ function renderChips() {
         ]),
       ]);
       btn.setAttribute("aria-label", `Add chip ${c.name}. Inputs ${c.inputs.join(", ")}; outputs ${c.outputs.join(", ")}.`);
-      const del = h("button", { type: "button", class: "chip-del", "data-del-chip": c.id, "aria-label": `Remove chip ${c.name}`, title: "Remove chip" }, ["×"]);
+      const del = h("button", { type: "button", class: "chip-del", "data-del-chip": c.id, "aria-label": `Remove chip ${c.name}`, title: "Remove chip" }, [crossIcon()]);
       return h("li", { class: "chip-item" }, [btn, del]);
     }),
   );
@@ -678,6 +693,7 @@ function renderTable() {
   if (table.feedback) nodes.push(h("p", { class: "note" }, ["This circuit has feedback, so it can remember. The table shows what it does straight after power-on; afterwards its outputs may also depend on earlier inputs."]));
   if (table.unstable) nodes.push(h("p", { class: "note" }, [`${table.unstable} row${table.unstable === 1 ? "" : "s"} never settle (shown as ?).`]));
   const thead = h("thead", {}, [
+    groupRow(table.inputs.length, table.outputs.length),
     h("tr", {}, [
       ...table.inputs.map((n) => h("th", { scope: "col" }, [n])),
       ...table.outputs.map((n, i) => h("th", { scope: "col", class: i === 0 ? "out first" : "out" }, [n])),
@@ -749,8 +765,11 @@ function renderLessonList() {
   list.replaceChildren(
     ...LESSONS.map((l) => {
       const isDone = done.has(l.id);
+      // "5. Exactly one": the number goes in a small boxed tag, like an experiment number.
+      const m = l.title.match(/^(\d+)\.\s+(.*)$/);
       const btn = h("button", { type: "button", class: "lesson-btn", "data-lesson": l.id }, [
-        h("span", {}, [l.title]),
+        ...(m ? [h("span", { class: "exp-no" }, [m[1].padStart(2, "0")])] : []),
+        h("span", { class: "lesson-name" }, [m ? m[2] : l.title]),
         h("span", { class: `badge${isDone ? " done" : ""}` }, [isDone ? "✓ Done" : ""]),
       ]);
       if (l.id === lessonId) btn.setAttribute("aria-current", "true");
@@ -794,7 +813,7 @@ function showLesson(id) {
   } else {
     const rows = lessonRows(lesson);
     const t = h("table", { class: "tt" }, [
-      h("thead", {}, [h("tr", {}, [...lesson.inputs.map((n) => h("th", { scope: "col" }, [n])), ...lesson.outputs.map((n, i) => h("th", { scope: "col", class: i === 0 ? "out first" : "out" }, [n]))])]),
+      h("thead", {}, [groupRow(lesson.inputs.length, lesson.outputs.length), h("tr", {}, [...lesson.inputs.map((n) => h("th", { scope: "col" }, [n])), ...lesson.outputs.map((n, i) => h("th", { scope: "col", class: i === 0 ? "out first" : "out" }, [n]))])]),
       h(
         "tbody",
         {},

@@ -30,6 +30,13 @@ const DRAG_SLOP = 5;
 /** @param {number} v */
 const snap = (v) => Math.round(v / GRID) * GRID;
 
+/** Jumper colour (0 to 4) for a wire: fixed by its id, so it never changes. @param {string} id */
+function jumperOf(id) {
+  let n = 0;
+  for (const ch of id) n = (n * 31 + ch.charCodeAt(0)) >>> 0;
+  return n % 5;
+}
+
 /** @param {App} app */
 export function createCanvas(app) {
   const svgEl = /** @type {SVGSVGElement} */ (/** @type {unknown} */ (document.getElementById("canvas")));
@@ -38,7 +45,7 @@ export function createCanvas(app) {
   const partsLayer = /** @type {SVGGElement} */ (/** @type {unknown} */ (document.getElementById("parts")));
   const draft = /** @type {SVGPathElement} */ (/** @type {unknown} */ (document.getElementById("draft-wire")));
   const marquee = /** @type {SVGRectElement} */ (/** @type {unknown} */ (document.getElementById("marquee")));
-  const gridPattern = /** @type {SVGPatternElement} */ (/** @type {unknown} */ (document.getElementById("grid")));
+  const gridPatterns = /** @type {SVGPatternElement[]} */ ([...document.querySelectorAll("#canvas pattern")]);
 
   /** @param {Part} p @param {string} pin @param {"in" | "out"} dir */
   function pinPos(p, pin, dir) {
@@ -70,7 +77,11 @@ export function createCanvas(app) {
       const a = pinPos(from, w.from.pin, "out");
       const b = pinPos(to, w.to.pin, "in");
       const d = wirePath(a.x, a.y, b.x, b.y);
-      const g = svg("g", { class: "wire", "data-wire": w.id }, [svg("path", { class: "wire-hit", d }), svg("path", { class: "wire-line", d })]);
+      const g = svg("g", { class: `wire j${jumperOf(w.id)}`, "data-wire": w.id }, [
+        svg("path", { class: "wire-hit", d }),
+        svg("path", { class: "wire-line", d }),
+        svg("path", { class: "wire-core", d }),
+      ]);
       wiresLayer.append(g);
     }
     for (const p of app.circuit.parts) {
@@ -176,7 +187,7 @@ export function createCanvas(app) {
   function applyView() {
     const { x, y, k } = app.view;
     world.setAttribute("transform", `translate(${x} ${y}) scale(${k})`);
-    gridPattern.setAttribute("patternTransform", `translate(${x} ${y}) scale(${k})`);
+    for (const pat of gridPatterns) pat.setAttribute("patternTransform", `translate(${x} ${y}) scale(${k})`);
   }
 
   /** @param {number} cx @param {number} cy */

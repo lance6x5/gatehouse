@@ -1,6 +1,6 @@
 {
   "name": "gatehouse",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
   "description": "Learn digital logic: place gates, wire them up and watch signals flow, from one gate to a 4-bit adder.",
   "type": "module",

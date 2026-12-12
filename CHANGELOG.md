@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-11
+- A new look: the electronics bench. In the light theme you build on a white breadboard, with its hole grid and red and blue power rails along the top and bottom; in the dark theme the same bench sits on a grey-blue anti-static mat at night.
+- Gates are now small black chips with silver pin legs, a pin-1 notch and their symbol and name printed in silkscreen. Switches are blue slide switches, buttons are tactile switches, clocks are crystal cans, and lights are LEDs that glow red when their input is on.
+- Wires look like jumper wires in standard colours (copper at night). A wire that is on is still thick and solid, now with a lit core; a wire that is off is still thin and dashed.
+- The truth table is printed like a component datasheet, with Inputs and Outputs headings and a small lit LED beside every 1. Lessons are numbered like lab experiments, and passing one flashes a status LED.
+- Toolbar buttons have drawn icons, and the Step mode and Run clock toggles carry an indicator LED that lights while they are on.
+- New bundled fonts (Chakra Petch, IBM Plex Sans and Martian Mono), stored with the app so it still works offline. Their licence is in THIRD-PARTY-NOTICES.md.
+
 ## 0.1.2 — 2026-12-01
 - Every version is now tagged on GitHub (v0.1.2 and on) and has a release, so the version history is easy to browse.
 

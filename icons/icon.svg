@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <!-- Gatehouse · © 2026 Silverlight DevTech. All rights reserved. -->
-  <rect width="512" height="512" rx="112" fill="#3a47c9"/>
-  <path d="M60 196h96M60 316h96M356 256h96" stroke="#ffb547" stroke-width="28" stroke-linecap="round"/>
-  <path d="M150 136h96a120 120 0 0 1 0 240h-96z" fill="#ffffff"/>
-  <circle cx="452" cy="256" r="22" fill="#ffb547"/>
+  <rect width="512" height="512" fill="#fcfcfa"/>
+  <path d="M0 40h512M0 472h512" stroke="#d42a20" stroke-width="10"/>
+  <path d="M0 62h512M0 450h512" stroke="#1f5bc0" stroke-width="10"/>
+  <g fill="#9a9fa6">
+    <rect x="96" y="150" width="76" height="28"/><rect x="96" y="242" width="76" height="28"/><rect x="96" y="334" width="76" height="28"/>
+    <rect x="340" y="150" width="76" height="28"/><rect x="340" y="242" width="76" height="28"/><rect x="340" y="334" width="76" height="28"/>
+  </g>
+  <rect x="156" y="108" width="200" height="296" rx="14" fill="#25282d"/>
+  <path d="M226 108a30 30 0 0 0 60 0z" fill="#3d4148"/>
+  <path d="M206 214h40a42 42 0 0 1 0 84h-40z" fill="none" stroke="#ecebe5" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="256" cy="352" r="20" fill="#ff3b2b"/>
 </svg>

@@ -2,7 +2,7 @@
 // Offline support: keeps a copy of the app's files and serves them from that
 // copy, so Gatehouse works with no connection. Paths are relative to this
 // file, so the app works from any folder (for example /gatehouse/).
-const VERSION = "0.1.2";
+const VERSION = "0.2.0";
 const CACHE = `gatehouse-${VERSION}`;
 const FILES = [
   "./",
@@ -20,6 +20,13 @@ const FILES = [
   "src/core/lessons.js",
   "src/core/storage.js",
   "src/core/chips.js",
+  "fonts/chakra-petch-latin-600-normal.woff2",
+  "fonts/chakra-petch-latin-700-normal.woff2",
+  "fonts/ibm-plex-sans-latin-400-normal.woff2",
+  "fonts/ibm-plex-sans-latin-500-normal.woff2",
+  "fonts/ibm-plex-sans-latin-600-normal.woff2",
+  "fonts/martian-mono-latin-500-normal.woff2",
+  "fonts/martian-mono-latin-700-normal.woff2",
 ];
 
 self.addEventListener("install", (event) => {

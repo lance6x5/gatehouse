@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f5fa",
-  "theme_color": "#3a47c9",
+  "background_color": "#fcfcfa",
+  "theme_color": "#26292e",
   "categories": ["education"],
   "icons": [
     { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

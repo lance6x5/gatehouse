@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#3A47C9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#151821" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#26292E" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)">
   <!-- Everything runs on this device: no third-party origins, no requests out. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
@@ -16,6 +16,8 @@
   <title>Gatehouse: learn digital logic</title>
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="src/ui/styles.css">
   <script type="module" src="src/ui/main.js"></script>
 </head>
@@ -31,24 +33,30 @@
 
 <header class="topbar">
   <div class="brand">
-    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h10a10 10 0 0 1 0 20H6z"/><path class="brand-wire" d="M0 11h6M0 21h6M26 16h6"/></svg>
-    <span class="brand-name">Gatehouse</span>
+    <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+      <rect class="bm-leg" x="3" y="8" width="6" height="3"/><rect class="bm-leg" x="3" y="15.5" width="6" height="3"/><rect class="bm-leg" x="3" y="23" width="6" height="3"/>
+      <rect class="bm-leg" x="25" y="8" width="6" height="3"/><rect class="bm-leg" x="25" y="15.5" width="6" height="3"/><rect class="bm-leg" x="25" y="23" width="6" height="3"/>
+      <rect class="bm-body" x="8" y="3" width="18" height="28" rx="2"/>
+      <path class="bm-notch" d="M13.5 3a3.5 3.5 0 0 0 7 0z"/>
+      <circle class="bm-led" cx="17" cy="20" r="4"/>
+    </svg>
+    <span class="brand-text"><span class="brand-name">Gatehouse</span><span class="brand-sub">Logic bench</span></span>
   </div>
   <nav class="toolbar" aria-label="Editing">
     <div class="group">
-      <button type="button" id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
-      <button type="button" id="btn-redo" title="Redo (Ctrl+Y)">Redo</button>
-      <button type="button" id="btn-delete" title="Delete selection (Delete)">Delete</button>
+      <button type="button" id="btn-undo" class="compact" title="Undo (Ctrl+Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="label">Undo</span></button>
+      <button type="button" id="btn-redo" class="compact" title="Redo (Ctrl+Y)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span class="label">Redo</span></button>
+      <button type="button" id="btn-delete" class="compact" title="Delete selection (Delete)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="label">Delete</span></button>
     </div>
     <div class="group" role="group" aria-label="Zoom">
-      <button type="button" id="btn-zoom-out" aria-label="Zoom out" title="Zoom out (-)">−</button>
-      <button type="button" id="btn-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
-      <button type="button" id="btn-fit" title="Fit the circuit in view (0)">Fit</button>
+      <button type="button" id="btn-zoom-out" aria-label="Zoom out" title="Zoom out (-)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg></button>
+      <button type="button" id="btn-zoom-in" aria-label="Zoom in" title="Zoom in (+)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg></button>
+      <button type="button" id="btn-fit" class="compact" title="Fit the circuit in view (0)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="label">Fit</span></button>
     </div>
     <div class="group" role="group" aria-label="Simulation">
-      <button type="button" id="btn-step-mode" aria-pressed="false" title="Step mode: signals move one gate per step">Step mode</button>
-      <button type="button" id="btn-step" disabled title="Advance one gate delay (S)">Step</button>
-      <button type="button" id="btn-clock" aria-pressed="false" title="Run the clocks">Run clock</button>
+      <button type="button" id="btn-step-mode" aria-pressed="false" title="Step mode: signals move one gate per step"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h5v-5h5V9h5V4"/></svg><span class="label">Step mode</span></button>
+      <button type="button" id="btn-step" class="compact" disabled title="Advance one gate delay (S)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5l9 7-9 7zM18 5v14"/></svg><span class="label">Step</span></button>
+      <button type="button" id="btn-clock" aria-pressed="false" title="Run the clocks"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16h3V8h6v8h6V8h3"/></svg><span class="label">Run clock</span></button>
       <label class="speed"><span>Clock speed</span>
         <select id="clock-speed">
           <option value="0.5">0.5 Hz</option>
@@ -60,9 +68,9 @@
       </label>
     </div>
     <div class="group">
-      <button type="button" id="btn-chip" title="Save the selection (or the whole circuit) as a reusable chip">Make chip</button>
-      <button type="button" id="btn-files" title="Save, open, export, import and share">Files</button>
-      <button type="button" id="btn-new" title="Start an empty canvas">New</button>
+      <button type="button" id="btn-chip" title="Save the selection (or the whole circuit) as a reusable chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="4" width="10" height="16" rx="1"/><path d="M4 8h3M4 12h3M4 16h3M17 8h3M17 12h3M17 16h3"/></svg><span class="label">Make chip</span></button>
+      <button type="button" id="btn-files" title="Save, open, export, import and share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="label">Files</span></button>
+      <button type="button" id="btn-new" title="Start an empty canvas"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9 14h6"/></svg><span class="label">New</span></button>
     </div>
   </nav>
 </header>
@@ -96,13 +104,21 @@
   </aside>
 
   <section class="stage" aria-label="Circuit">
+    <div class="rail rail-top" aria-hidden="true"><span class="plus">+</span><span class="minus">−</span></div>
     <svg id="canvas" class="canvas" tabindex="0" aria-roledescription="circuit canvas"
          aria-label="Circuit canvas" aria-describedby="canvas-help">
       <defs>
+        <pattern id="grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+          <path d="M50 0V100M0 50H100" class="grid-major"/>
+        </pattern>
         <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="1" class="grid-dot"/>
+          <rect x="-1.6" y="-1.6" width="3.2" height="3.2" rx=".8" class="grid-hole"/>
+          <rect x="18.4" y="-1.6" width="3.2" height="3.2" rx=".8" class="grid-hole"/>
+          <rect x="-1.6" y="18.4" width="3.2" height="3.2" rx=".8" class="grid-hole"/>
+          <rect x="18.4" y="18.4" width="3.2" height="3.2" rx=".8" class="grid-hole"/>
         </pattern>
       </defs>
+      <rect class="grid-bg" width="100%" height="100%" fill="url(#grid-major)"/>
       <rect class="grid-bg" width="100%" height="100%" fill="url(#grid)"/>
       <g id="world">
         <g id="wires"></g>
@@ -116,6 +132,7 @@
     <div class="empty-note" id="empty-note">
       <p><strong>An empty canvas.</strong> Drag a switch, a gate and a light from the Parts list, then drag from pin to pin to wire them. Or start a lesson.</p>
     </div>
+    <div class="rail rail-bottom" aria-hidden="true"><span class="minus">−</span><span class="plus">+</span></div>
     <div class="statusbar">
       <p id="status" role="status" aria-live="polite"></p>
       <p id="sim-info" class="sim-info"></p>
@@ -150,6 +167,11 @@
     </section>
 
     <section class="panel" role="tabpanel" id="panel-table" aria-labelledby="tab-table" hidden>
+      <header class="ds-head">
+        <span class="ds-brand">Gatehouse</span>
+        <span class="ds-kind">Function table and logic equations for the circuit on the board</span>
+        <span class="ds-ref" aria-hidden="true">Datasheet<br>GH-01</span>
+      </header>
       <div id="table-body"></div>
     </section>
 
